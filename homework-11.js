@@ -1,3 +1,5 @@
+import { registrationModal } from "./Modal.js";
+
 const emailInput = document.getElementById("footer-email");
 const emailForm = document.querySelector(".footer__form");
 const modalForm = document.getElementById('modal__form');
@@ -13,11 +15,7 @@ emailForm.addEventListener("submit", (event) => {
 });
 
 openModalButton.addEventListener("click",() => {
-  modal.classList.add("modal-showed");
-});
-
-closeModalButton.addEventListener('click',() =>{
-  modal.classList.remove('modal-showed')
+  registrationModal.openModal();
 });
 
 modalForm.addEventListener('submit', (event) => {
@@ -39,5 +37,5 @@ modalForm.addEventListener('submit', (event) => {
   user = formData;
 
   console.log(formData);
-  modal.classList.remove('modal-showed');
+  registrationModal.closeModal();
 });
