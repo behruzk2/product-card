@@ -1,16 +1,12 @@
 import { registrationModal } from "./Modal.js";
-import { registrationForm } from "./Form.js";
+import { registrationForm, emailFooterForm } from "./Form.js";
 
-const emailInput = document.getElementById("footer-email");
-const emailForm = document.querySelector(".footer__form");
-const modalForm = document.getElementById("modal__form");
 const openModalButton = document.getElementById("open-modal");
 let user;
 
-emailForm.addEventListener("submit", (event) => {
+emailFooterForm.form.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  console.log({ email: emailInput.value });
+  console.log(emailFooterForm.getFormData());
 });
 
 openModalButton.addEventListener("click", () => {

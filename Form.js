@@ -16,3 +16,4 @@ class Form {
 }
 
 export const registrationForm = new Form("modal__form");
+export const emailFooterForm = new Form("footer__form");
