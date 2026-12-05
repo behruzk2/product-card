@@ -1,43 +1,37 @@
-const emailInput = document.getElementById("footer-email");
-const emailForm = document.querySelector(".footer__form");
-const modalForm = document.getElementById('modal__form');
-const closeModalButton = document.getElementById("close-modal-button");
-const openModalButton = document.getElementById('open-modal');
-const modal = document.getElementById('modal');
+import { registrationModal } from "./Modal.js";
+import { registrationForm, emailFooterForm } from "./Form.js";
+
+const openModalButton = document.getElementById("open-modal");
 let user;
 
-emailForm.addEventListener("submit", (event) => {
+emailFooterForm.form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  console.log(emailFooterForm.getFormData());
+});
+
+openModalButton.addEventListener("click", () => {
+  registrationModal.openModal();
+});
+
+registrationForm.form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  console.log({ email: emailInput.value });
-});
-
-openModalButton.addEventListener("click",() => {
-  modal.classList.add("modal-showed");
-});
-
-closeModalButton.addEventListener('click',() =>{
-  modal.classList.remove('modal-showed')
-});
-
-modalForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const formData = Object.fromEntries(new FormData(modalForm));
+  const formData = registrationForm.getFormData();
   if (formData.password !== formData.repeatPassword) {
-    alert('Пароли не совпадают');
+    alert("Пароли не совпадают");
     return;
   }
 
-  if (modalForm.checkValidity() === false) {
-    alert('не соблюдены ограничения HTML');
-    modalForm.reportValidity();
+  if (registrationForm.isValid() === false) {
+    alert("не соблюдены ограничения HTML");
+    registrationForm.form.reportValidity();
     return;
   }
 
-  formData.createdOn  = new Date();
+  formData.createdOn = new Date();
   user = formData;
 
   console.log(formData);
-  modal.classList.remove('modal-showed');
+  registrationForm.resetForm();
+  registrationModal.closeModal();
 });

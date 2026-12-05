@@ -11,7 +11,7 @@
 
 <body>
 
-  
+
 
 
   <div class="products">
@@ -62,7 +62,7 @@
         <div class="footer__column footer__column_centre">
           <label for="footer-email" class="footer__form-title">Подпишись на наши
             акции:</label><!-- /.footer__form-title -->
-          <form action="#" class="footer__form">
+          <form action="#" class="footer__form" id="footer__form">
             <input id="footer-email" type="email" name="email" autocomplete="email" required class="footer__form-input"
               placeholder="Введи Email...">
             <button type="submit" class="footer__form-button">
@@ -90,44 +90,39 @@
   </footer><!-- /.footer -->
 
 
-<div id="modal" class="modal">
-  <div class="overlay"></div><!-- /.overlay -->
-  <div class="modal__content">
-    <button id="close-modal-button" type="button" class="modal__close-button">&times;</button><!-- /.modal__close-button -->
-    <form class="modal__form" id="modal__form" novalidate>
+  <div id="modal" class="modal">
+    <div class="overlay"></div><!-- /.overlay -->
+    <div class="modal__content">
+      <button id="close-modal-button" type="button"
+        class="modal__close-button">&times;</button><!-- /.modal__close-button -->
+      <form class="modal__form" id="modal__form" novalidate>
 
-       <label for="name-registration"> Имя пользователя:</label>
-       <input type="text" name="name" id="name-registration" placeholder="Введите имя" required>
+        <label for="name-registration"> Имя пользователя:</label>
+        <input type="text" name="name" id="name-registration" placeholder="Введите имя" required>
 
-       <label for="surname-registration">Фамилия пользователя:</label> 
-       <input type="text" name="surname" id="surname-registration" placeholder="Введите фамилию" required>
+        <label for="surname-registration">Фамилия пользователя:</label>
+        <input type="text" name="surname" id="surname-registration" placeholder="Введите фамилию" required>
 
-       <label for="birth-date-registration">Дата рождения:</label>
-       <input type="date" name="date" id="birth-date-registration" required>
+        <label for="birth-date-registration">Дата рождения:</label>
+        <input type="date" name="date" id="birth-date-registration" required>
 
-       <label for="login-registration">Логин:</label>
-       <input type="text" name="login" id="login-registration" placeholder="Введите логин" required>
+        <label for="login-registration">Логин:</label>
+        <input type="text" name="login" id="login-registration" placeholder="Введите логин" required>
 
-       <label for="password-registration">Пароль:</label>
-       <input type="password" name="password" id="password-registration" placeholder="Введите пароль" required>
+        <label for="password-registration">Пароль:</label>
+        <input type="password" name="password" id="password-registration" placeholder="Введите пароль" required>
 
-       <label for="repeat-password-registration">Повторный пароль:</label>
-       <input type="password" name="repeatPassword" id="repeat-password-registration" placeholder="Повторите пароль" required>
+        <label for="repeat-password-registration">Повторный пароль:</label>
+        <input type="password" name="repeatPassword" id="repeat-password-registration" placeholder="Повторите пароль"
+          required>
 
-       <button type="submit">Зарегистрироваться</button>
-    </form><!-- /.modal__form -->
-  </div><!-- /.modal__content -->
-</div><!-- /.modal -->
+        <button type="submit">Зарегистрироваться</button>
+      </form><!-- /.modal__form -->
+    </div><!-- /.modal__content -->
+  </div><!-- /.modal -->
 
 
-
-
-  <script src="main.js"></script>
-  <script src="homework-7.js"></script>
-  <script src="homework-8.js"></script>
-  <script type="module" src="homework-9.js"></script>
-  <script type="module" src="homework-10.js"></script>
-  <script src="homework-11.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 
 </html>
