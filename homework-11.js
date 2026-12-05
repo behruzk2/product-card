@@ -1,11 +1,10 @@
 import { registrationModal } from "./Modal.js";
+import { registrationForm } from "./Form.js";
 
 const emailInput = document.getElementById("footer-email");
 const emailForm = document.querySelector(".footer__form");
-const modalForm = document.getElementById('modal__form');
-const closeModalButton = document.getElementById("close-modal-button");
-const openModalButton = document.getElementById('open-modal');
-const modal = document.getElementById('modal');
+const modalForm = document.getElementById("modal__form");
+const openModalButton = document.getElementById("open-modal");
 let user;
 
 emailForm.addEventListener("submit", (event) => {
@@ -14,28 +13,29 @@ emailForm.addEventListener("submit", (event) => {
   console.log({ email: emailInput.value });
 });
 
-openModalButton.addEventListener("click",() => {
+openModalButton.addEventListener("click", () => {
   registrationModal.openModal();
 });
 
-modalForm.addEventListener('submit', (event) => {
+registrationForm.form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const formData = Object.fromEntries(new FormData(modalForm));
+  const formData = registrationForm.getFormData();
   if (formData.password !== formData.repeatPassword) {
-    alert('Пароли не совпадают');
+    alert("Пароли не совпадают");
     return;
   }
 
-  if (modalForm.checkValidity() === false) {
-    alert('не соблюдены ограничения HTML');
-    modalForm.reportValidity();
+  if (registrationForm.isValid() === false) {
+    alert("не соблюдены ограничения HTML");
+    registrationForm.form.reportValidity();
     return;
   }
 
-  formData.createdOn  = new Date();
+  formData.createdOn = new Date();
   user = formData;
 
   console.log(formData);
+  registrationForm.resetForm();
   registrationModal.closeModal();
 });
