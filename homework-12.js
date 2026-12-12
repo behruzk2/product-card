@@ -33,4 +33,4 @@ class Laptop extends Computer {
 const gamingLaptop = new Laptop("Acer", 16, "core I7", 500, 8, 95);
 gamingLaptop.turnOn();
 gamingLaptop.turnOff();
-console.log(gamingLaptop);
+

@@ -30,7 +30,6 @@ reverseArray(numbersFromFive);
 const commentsWithDotCom = comments.filter((comment) =>
   comment.email.includes(".com"),
 );
-console.log(commentsWithDotCom);
 
 ///LVL 2. Point 8.
 
@@ -53,7 +52,6 @@ const commentsWithInvalidity = comments.map((comment) => {
   return comment;
 });
 
-console.log(commentsWithInvalidity);
 
 ///LVL 3. Point 11.
 

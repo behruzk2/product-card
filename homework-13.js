@@ -29,7 +29,6 @@ class Drink {
 
   serveDrink() {
     this.#makeDrink();
-    console.log(`${this.name} приготовлен и готов к подаче`);
   }
 }
 
@@ -87,3 +86,54 @@ class Lemonade extends Drink {
     return `${super.getInfo()}, Фруктовая основа: ${this.fruitBase}, Лёд: ${this.icePreference}, Газированность: ${this.carbonation}`;
   }
 }
+
+class Cafe {
+  constructor(name, location) {
+    this.name = name;
+    this.location = location;
+  }
+
+  getInfo() {
+    return `Название: ${this.name}, Местоположение: ${this.location}`;
+  }
+
+  orderDrink(drink) {
+    drink.serveDrink();
+  }
+}
+const globalCoffee = new Cafe("Global Coffee", "Turkestan");
+const sparklingLemonade = new Lemonade(
+  "Sparkling Lemonade",
+  0.4,
+  4,
+  20,
+  5,
+  "Lemon",
+  true,
+  true,
+);
+
+const earlGrey = new Tea(
+  "Earl Grey",
+  0.3,
+  3,
+  20,
+  80,
+  "Black",
+  "Bergamot",
+  "Loose leaf",
+);
+
+const cappuccino = new Coffee(
+  "Cappuccino",
+  0.25,
+  4.5,
+  20,
+  65,
+  "Arabica",
+  "Cow's milk",
+  2,
+);
+globalCoffee.getInfo();
+globalCoffee.orderDrink(cappuccino);
+earlGrey.getInfo();

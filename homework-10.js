@@ -67,4 +67,4 @@ const getDescriptionOfProduct = (products) => {
   }, []);
 };
 const result = getDescriptionOfProduct(productCards);
-console.log(result);
+
